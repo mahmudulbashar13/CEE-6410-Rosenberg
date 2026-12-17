@@ -1,23 +1,67 @@
 B 3 C o m p i l a t i o n
-B 108 Equation Listing    SOLVE deployModel Using MIP From line 92
-D 111 obj
-D 116 cap
-D 127 dem
-B 137 Column Listing      SOLVE deployModel Using MIP From line 92
-E 140 deploy
-E 159 trips
-E 181 profit
-B 189 Range Statistics    SOLVE deployModel Using MIP From line 92
-B 200 Model Statistics    SOLVE deployModel Using MIP From line 92
-B 213 Solution Report     SOLVE deployModel Using MIP From line 92
-F 252 obj
-F 256 cap
-F 561 dem
-G 569 deploy
-G 874 trips
-G 1181 profit
-B 1189 E x e c u t i o n
-I 1191 profit
-I 1192 deployed
-I 1197 served
-I 1203 totalTrips
+B 262 Equation Listing    SOLVE robotaxiModel Using MIP From line 233
+D 265 obj
+D 274 oneStatus
+D 285 startWarehouse
+D 296 noReturn
+D 307 tripMin
+D 318 tripMax
+D 329 startBattery
+D 340 battBal
+D 351 battEnough
+D 362 chargerLimit
+D 373 chargeLink
+D 384 dem
+D 395 countDef
+D 406 fleetBal
+D 417 deployedDef
+D 428 deployBal
+D 439 whBal
+D 450 orderVeh
+B 462 Column Listing      SOLVE robotaxiModel Using MIP From line 233
+E 465 state
+E 494 trips
+E 525 charged
+E 547 battery
+E 569 count
+E 592 deployedVeh
+E 613 added
+E 632 profit
+B 640 Range Statistics    SOLVE robotaxiModel Using MIP From line 233
+B 651 Model Statistics    SOLVE robotaxiModel Using MIP From line 233
+B 664 Solution Report     SOLVE robotaxiModel Using MIP From line 233
+F 682 obj
+F 686 oneStatus
+F 1991 startWarehouse
+F 2096 noReturn
+F 3301 tripMin
+F 4506 tripMax
+F 5711 startBattery
+F 5816 battBal
+F 7021 battEnough
+F 8226 chargerLimit
+F 8243 chargeLink
+F 9448 dem
+F 9465 countDef
+F 9522 fleetBal
+F 9539 deployedDef
+F 9557 deployBal
+F 9574 whBal
+F 9591 orderVeh
+G 10784 state
+G 15989 trips
+G 17194 charged
+G 18399 battery
+G 19704 count
+G 19761 deployedVeh
+G 19779 added
+G 19798 profit
+B 19806 E x e c u t i o n
+I 19808 profit
+I 19809 deployedVeh
+I 19814 chargingNow
+I 19819 unitsCharged
+I 19825 totalTrips
+I 19826 totalDemand
+I 19827 maxCharging
+I 19828 totalUnits
