@@ -4,22 +4,24 @@ Optimization of Charging and Operational Strategies for a Robotaxi Ride-Hailing 
 
 Model Formulation:
 
+Model Formulation:
+
 Assumptions
-    The project covers a small urban area similar to Logan, Utah. The population is around 55000 [8].
-    There is one zone with a warehouse. 
-    The model operating time is 8 am to 8 pm throughout one single day. The hours are grouped into 3 windows, morning (8am to 12pm), afternoon (12pm to 4 pm) and evening (4pm to 8pm).
-    The maximum demand is known in advance, and it varies in each hour. Ride hail operations are around 0.5 % of all trips in US [9] and using Logan’s population and on average 3.37 trips per person per day  [10] and with a 0.5% multiplier that comes around 720 trips per day. A more conservative assumption of 700 trips was made.
-    A total pool of 100 vehicles starts in the warehouse with a full battery. In each hour depending on the demand the model decides how many more vehicles to deploy. A deployed vehicle stats deployed for the rest of the window and cannot go back to warehouse.
-    A vehicle can have any of the four statuses: Not deployed, Deployed but Idle, Deployed and on trip, Deployed and charging.
-    The battery holds 8 units and the vehicle drives a constant 60mph. Based on that a fully charged vehicle can do 120 miles in 2hours. Waiting time between trips and loading and offloading passenger timing were not consider. Based on that an EV vehicle mileage assumption [Ref] One unit is equivalent to 4.5 kWh.
-    Partial charging is allowed. A vehicle can charge up to maximum capacity battery at most 50 % int one hour. A total charge takes 2 hours.
-    Cost is assumed as 13 cents per kWh for morning, 10 cents for afternoon and 16 cents for evening, averaging to 13 cents which matches the residential customer pricing for electricity in UTAH [Ref]
-    A flat operational cost of 3.19 dollar is made based on [Ref]
-    Trip durations are fixed. And a vehicle can only complete a total number of 4 trips per hour. Each trip uses one battery unit
-    The number of charges is assumed to be 25 as 1/4th of the total vehicles.
-    A revenue from trip is fixed 16 dollars, based on ride hail rates in Logan. [Ref.]
-Dimensions, Parameters and Decision Variables
-The problem has three dimensions: vehicles, time and status of the vehicles. The different windows (morning, afternoon and evening) are a feature of the time dimension. The decisions include the status of each vehicle in each hour, trips served by each vehicle in each hour, battery charged for each vehicle in each hour, and battery level of each vehicle at the end of each hour. The detailed list of dimensions, parameters and decision variables is provided in Table 1.
+1.  The project covers a small urban area similar to Logan, Utah. The population is around 53000 [8].
+2.  There is one zone with a warehouse. 
+3.  The model operating time is 8 am to 8 pm throughout one single day. The hours are from 8am to 8 pm, 12 consecutive hours.
+4.  The maximum demand is known in advance, and it varies in each hour. Ride hail operations are around 0.5 % of all trips in US [9] and using Logan’s population and on average 3.37 trips per person per day [10] and 80 % of the trips are from 8 am to 8pm. With these considerations, a more conservative assumption of 700 trips was made.
+5.  The hourly demands are 63, 63, 56, 56, 49, 42, 42, 35, 84, 91, 70, 49 trips.
+6.  A total pool of 100 vehicles starts in the warehouse with a full battery. In each hour depending on the demand the model decides how many more vehicles to deploy. A deployed vehicle stays deployed for the rest of the day and cannot go back to warehouse.
+7.  A vehicle can have any of the four statuses: Not deployed, Deployed but Idle, Deployed and on trip, Deployed and charging.
+8.  The battery holds 8 units, and the vehicle drives a constant 60mph. Based on that a fully charged vehicle can do 120 miles in 2hours. Waiting time between trips and loading and offloading passenger timing were not considered. Based on EV vehicle mileage consumption an assumption was made that one unit is equivalent to 4.5 kWh.
+9.  Partial charging is allowed. A vehicle can charge up to maximum capacity battery at most 50 % int one hour. A total charge takes 2 hours.
+10. Cost is assumed as 18 cents per kWh for 8 am to 12 pm, 15 cents for 12 pm to 4 pm and 20 cents for 4 pm to 8pm, averaging to 13 cents which matches the residential customer pricing for electricity in UTAH [11]
+11. A flat operational cost of 3.19 dollar is made based on [7].
+12. Trip durations are fixed. And a vehicle can only complete a total number of 4 trips per hour. Each trip uses one battery unit
+13. The number of chargers is assumed to be 50 % of the total vehicles.
+14. A revenue from trip is fixed 16 dollars, based on ride hail rates in Logan. [12]
+
 
 Table 1: Sets and Parameters
 Symbol  Description Dimension   Unit    Value
