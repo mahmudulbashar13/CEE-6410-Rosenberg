@@ -203,8 +203,7 @@ obj..  profit =e= revenue*sum((v,h), trips(v,h))
                   - sum((v,h), chargeCost(h)*charged(v,h))
                   - opCost*sum((v,h), 1 - state('ND',v,h));
 
-* oneStatus, countDef and deployedDef also hold at t0 (the start of the day).
-* With (3) they give the starting values: n(ND,0) = N and d(0) = 0.
+
 oneStatus(v,t)..        sum(s, state(s,v,t)) =e= 1;
 startWarehouse(v)..     state('ND',v,'t0') =e= 1;
 noReturn(v,t)$h(t)..    state('ND',v,t) =l= state('ND',v,t-1);
@@ -222,7 +221,7 @@ fleetBal(t)$h(t)..      sum(s, count(s,t)) =e= nVeh;
 deployedDef(t)..        deployedVeh(t) =e= count('ID',t) + count('CH',t) + count('TR',t);
 deployBal(t)$h(t)..     deployedVeh(t) =e= deployedVeh(t-1) + added(t);
 whBal(t)$h(t)..         count('ND',t) =e= count('ND',t-1) - added(t);
-*This following equation was added as the simulation will not stop after 7200 s
+*This following equation was added as for increasing simulation efficiency, it has no other modeling purpose
 orderVeh(v,t)$(h(t) and ord(v) < card(v))..  state('ND',v,t) =l= state('ND',v+1,t); 
 
 
